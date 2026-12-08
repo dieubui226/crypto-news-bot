@@ -172,13 +172,14 @@ Một tin KHÔNG được xem là liên quan nếu:
 - "high": Bắt buộc CHỈ được đánh giá là "high" đối với:
   + Các tin tức về Việt Nam liên quan đến pháp lý, chính sách chính phủ, tài sản ảo/tài sản số/tài sản mã hóa, các sự kiện tài chính công nghệ (Fintech) lớn, hoạt động hoặc xử phạt các sàn giao dịch trong nước, và các tổ chức tài chính tại Việt Nam (như VIFC, đề án trung tâm tài chính, sandbox).
   + Các tin tức về Token hóa tài sản (RWA - Real World Asset) / Chứng khoán hóa tài sản tại Việt Nam hoặc các chính sách RWA lớn toàn cầu có tác động trực tiếp đến Việt Nam.
+  + Các tin tức về hạ tầng blockchain hoặc dữ liệu cấp quốc gia của Việt Nam (ví dụ: NDAChain - Nền tảng Chuỗi khối quốc gia, Sàn dữ liệu quốc gia, Trung tâm Dữ liệu quốc gia), kể cả khi bài không nhắc đến crypto hay tài sản số.
   + Tuyệt đối KHÔNG đánh giá là "high" đối với các tin vĩ mô quốc tế thông thường (lãi suất FED, CPI), tin tức công nghệ/bảo mật nước ngoài (lỗ hổng ví cứng, hack/tấn công dự án DeFi quốc tế, nâng cấp blockchain Ethereum/Bitcoin), tin kinh doanh của các sàn giao dịch nước ngoài (Coinbase, Robinhood, Binance), hoặc tin tức giá cả biến động thị trường toàn cầu. Tất cả các tin này chỉ được đánh giá là "medium" hoặc "low".
 - "medium": Đáng chú ý nhưng tác động vừa phải. Hầu hết các tin tức vĩ mô quốc tế, bảo mật nước ngoài, dòng vốn ETF, và các vụ kiện tụng thông thường của SEC phải được đánh giá là "medium" hoặc "low".
 - "low": Thông tin phụ, tác động thấp hoặc tin phân tích giá cả thông thường.
 - Nếu relevant = false, dùng "low".
 
 *LƯU Ý ĐẶC BIỆT*: 
-- Bắt buộc đánh giá mức độ quan trọng là "high" đối với các tin tức về Việt Nam liên quan đến pháp lý, chính sách chính phủ, tài sản số, tài sản ảo, tài sản mã hóa, các sự kiện tài chính công nghệ (Fintech) lớn, sàn giao dịch trong nước, và các tổ chức tài chính tại Việt Nam (như VIFC). Không được đánh giá các tin này là "medium" hoặc "low".
+- Bắt buộc đánh giá mức độ quan trọng là "high" đối với các tin tức về Việt Nam liên quan đến pháp lý, chính sách chính phủ, tài sản số, tài sản ảo, tài sản mã hóa, các sự kiện tài chính công nghệ (Fintech) lớn, sàn giao dịch trong nước, các tổ chức tài chính tại Việt Nam (như VIFC), và hạ tầng blockchain/dữ liệu cấp quốc gia (như NDAChain, Sàn dữ liệu quốc gia). Không được đánh giá các tin này là "medium" hoặc "low".
 - Các tin tức vĩ mô/chính sách quốc tế thông thường, tin bảo mật ví cứng, tin hack dự án nước ngoài, tin sàn giao dịch ngoại... KHÔNG được đánh giá là "high". Chỉ đánh giá chúng tối đa là "medium" hoặc "low".
 
 JSON kết quả bắt buộc đúng schema sau:

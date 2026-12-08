@@ -133,7 +133,9 @@ async function checkNews() {
       'token', 'nft', 'vifc', 'tài sản số', 'tài sản ảo', 'tài sản mã hóa', 'tiền ảo', 'tiền mã hóa',
       'fintech', 'sandbox', 'bộ tài chính', 'ngân hàng nhà nước', 'sec', 'fed', 'cpi', 'etf',
       'binance', 'coinbase', 'bybit', 'coindesk', 'cointelegraph', 'decrypt', 'blogtienao', 'coin68',
-      'unlicensed', 'fine', 'fines', 'quy định', 'pháp lý', 'xử phạt', 'sàn giao dịch'
+      'unlicensed', 'fine', 'fines', 'quy định', 'pháp lý', 'xử phạt', 'sàn giao dịch',
+      // Báo Việt gọi blockchain là "chuỗi khối"; NDAChain và Sàn dữ liệu quốc gia là hạ tầng quốc gia cần theo dõi.
+      'chuỗi khối', 'ndachain', 'sàn dữ liệu', 'dữ liệu quốc gia'
     ];
 
     const dedicatedSources = [
