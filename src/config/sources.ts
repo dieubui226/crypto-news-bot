@@ -117,6 +117,18 @@ export const SOURCES: CrawlerConfig[] = [
     linkSelector: "a"
   },
   {
+    name: "VnEconomy English - Digital Biz",
+    type: "rss",
+    url: "https://en.vneconomy.vn/digital-biz.htm",
+    rssUrl: "https://en.vneconomy.vn/digital-biz.rss"
+  },
+  {
+    name: "VnEconomy English - Banking & Finance",
+    type: "rss",
+    url: "https://en.vneconomy.vn/banking-finance.htm",
+    rssUrl: "https://en.vneconomy.vn/banking-finance.rss"
+  },
+  {
     name: "VTV Money Finance",
     type: "page",
     url: "https://money.vtv.vn/tai-chinh.htm",

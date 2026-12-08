@@ -40,6 +40,11 @@ const sendSpacingSeconds = parseInt(process.env.SEND_SPACING_SECONDS || '60', 10
 // Articles over the cap are deferred, not dropped, so the next run with budget
 // left picks them up while they are still in the feeds.
 const maxSendsPerDay = parseInt(process.env.MAX_SENDS_PER_DAY || '15', 10);
+// Feeds such as VnEconomy English keep about three weeks of items, but "seen"
+// notes are pruned after a few days. Without an age limit those older items come
+// back as "new" every few days: re-analysed, and possibly broadcast weeks late.
+// Articles without a publish date (page scrapers) are not affected.
+const maxArticleAgeHours = parseInt(process.env.MAX_ARTICLE_AGE_HOURS || '48', 10);
 const healthPath = process.env.HEALTH_PATH || 'health.json';
 // Set by the workflow from the cache-restore step. Inheriting a database and
 // still finding it empty is the signature of lost state, which a genuinely
@@ -100,7 +105,20 @@ async function checkNews() {
     health.recordCrawl(allArticles.length);
 
     // Filter out already processed articles
-    const newArticles = allArticles.filter(article => !db.has(article.url));
+    const ageCutoff = Date.now() - maxArticleAgeHours * 60 * 60 * 1000;
+    let tooOldCount = 0;
+    const newArticles = allArticles.filter(article => {
+      if (db.has(article.url)) return false;
+      const published = article.pubDate ? article.pubDate.getTime() : NaN;
+      if (!isNaN(published) && published < ageCutoff) {
+        tooOldCount++;
+        return false;
+      }
+      return true;
+    });
+    if (tooOldCount > 0) {
+      console.log(`[Orchestrator] Ignored ${tooOldCount} article(s) published more than ${maxArticleAgeHours}h ago.`);
+    }
     console.log(`[Orchestrator] Detected ${newArticles.length} new articles to process.`);
 
     if (newArticles.length === 0) {
